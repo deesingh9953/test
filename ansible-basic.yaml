@@ -1,0 +1,14 @@
+---
+- name: Example Playbook
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure Apache is at the latest version
+      ansible.builtin.yum:
+        name: httpd
+        state: latest
+
+    - name: Ensure Apache is running
+      ansible.builtin.service:
+        name: httpd
+        state: started
